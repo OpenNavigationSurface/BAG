@@ -174,3 +174,38 @@ TEST_CASE("bagLegacyToWkt handles valid conversions", "[legacy_crs][conversion][
         REQUIRE(strlen(vBuffer) > 0);
     }
 }
+
+TEST_CASE("bagLegacyToWkt terminates truncated output", "[legacy_crs][conversion][bagLegacyToWkt]") {
+    // decodeReferenceSystemInfo() passes an uninitialised `char buffer[]` and
+    // then runs strlen() over whatever bagLegacyToWkt() left in it, so the
+    // buffers here are filled with a non-zero sentinel rather than zeroed.
+    // Both WKT strings below are several hundred bytes, so both calls truncate.
+    BAG::BagLegacyReferenceSystem system;
+    system.coordSys = BAG::CoordinateType::Albers_Equal_Area_Conic;
+    system.geoParameters.datum = BAG::BagDatum::wgs84;
+
+    const char vdatum[] = "North_American_Vertical_Datum_1988";
+    strncpy(system.geoParameters.vertical_datum, vdatum,
+        sizeof(system.geoParameters.vertical_datum) - 1);
+
+    // Vertical reference system only, as decodeReferenceSystemInfo() asks for it.
+    char vBuffer[64];
+    memset(vBuffer, 'x', sizeof(vBuffer));
+
+    BagError err = BAG::bagLegacyToWkt(system, nullptr, 0, vBuffer,
+        sizeof(vBuffer));
+
+    REQUIRE(err == BAG_SUCCESS);
+    REQUIRE(vBuffer[sizeof(vBuffer) - 1] == '\0');
+    REQUIRE(strlen(vBuffer) == sizeof(vBuffer) - 1);
+
+    // Horizontal reference system only.
+    char hBuffer[64];
+    memset(hBuffer, 'x', sizeof(hBuffer));
+
+    err = BAG::bagLegacyToWkt(system, hBuffer, sizeof(hBuffer), nullptr, 0);
+
+    REQUIRE(err == BAG_SUCCESS);
+    REQUIRE(hBuffer[sizeof(hBuffer) - 1] == '\0');
+    REQUIRE(strlen(hBuffer) == sizeof(hBuffer) - 1);
+}
