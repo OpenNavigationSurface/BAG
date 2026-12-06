@@ -325,6 +325,7 @@ try
             R"(", 2000]])";
 
         strncpy(vBuffer, wktStream.str().c_str(), vBufferSize-1);
+        vBuffer[vBufferSize-1] = '\0';
     }
 
     //If we want the horizontal system then...
@@ -699,6 +700,7 @@ try
         }
 
         strncpy(hBuffer, wktStream.str().c_str(), hBufferSize-1);
+        hBuffer[hBufferSize-1] = '\0';
     }
 
     return 0;

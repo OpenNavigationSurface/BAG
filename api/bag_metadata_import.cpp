@@ -1298,7 +1298,10 @@ bool decodeReferenceSystemInfo(
             v1Def.coordSys = bagCoordsys(projectionId.c_str());
 
             //Store the ellipsoid information.
-            strncpy(v1Def.geoParameters.ellipsoid, ellipsoid.c_str(), 256);
+            auto& ellipsoidField = v1Def.geoParameters.ellipsoid;
+            strncpy(ellipsoidField, ellipsoid.c_str(),
+                sizeof(ellipsoidField)-1);
+            ellipsoidField[sizeof(ellipsoidField)-1] = '\0';
 
             //Store the datum information.
             v1Def.geoParameters.datum = bagDatumID(datumId.c_str());
@@ -1353,7 +1356,9 @@ bool decodeReferenceSystemInfo(
             auto datum = getContentsAsString(node, "smXML:MD_CRS/datum/smXML:RS_Identifier/code");
 
             BagLegacyReferenceSystem system;
-            strncpy(system.geoParameters.vertical_datum, datum.c_str(), 256);
+            auto& datumField = system.geoParameters.vertical_datum;
+            strncpy(datumField, datum.c_str(), sizeof(datumField)-1);
+            datumField[sizeof(datumField)-1] = '\0';
 
             char buffer[1024];
             const BagError error = bagLegacyToWkt(system, nullptr, 0, buffer,
@@ -1558,7 +1563,9 @@ BagError bagImportMetadataFromXmlV1(
                 return BAG_METADTA_MISSING_MANDATORY_ITEM;
 
             BagLegacyReferenceSystem system;
-            strncpy(system.geoParameters.vertical_datum, datum.c_str(), 256);
+            auto& datumField = system.geoParameters.vertical_datum;
+            strncpy(datumField, datum.c_str(), sizeof(datumField)-1);
+            datumField[sizeof(datumField)-1] = '\0';
 
             char buffer[1024];
             BagError error = bagLegacyToWkt(system, nullptr, 0, buffer,
