@@ -351,8 +351,8 @@ void VRMetadata::writeProxy(
     ::H5::DataSpace fileDataSpace = m_pH5dataSet->getSpace();
 
     // Expand the file data space if needed.
-    std::array<hsize_t, kRank> fileDims{};
-    std::array<hsize_t, kRank> maxFileDims{};
+    std::array<hsize_t, H5S_MAX_RANK> fileDims{};
+    std::array<hsize_t, H5S_MAX_RANK> maxFileDims{};
     fileDataSpace.getSimpleExtentDims(fileDims.data(), maxFileDims.data());
 
     if ((fileDims[0] < (rowEnd + 1)) ||

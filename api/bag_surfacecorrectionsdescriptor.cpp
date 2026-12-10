@@ -133,7 +133,7 @@ SurfaceCorrectionsDescriptor::SurfaceCorrectionsDescriptor(
     // Number of rows & columns.
     const auto h5Space = h5dataSet.getSpace();
 
-    std::array<hsize_t, kRank> dims{};
+    std::array<hsize_t, H5S_MAX_RANK> dims{};
     h5Space.getSimpleExtentDims(dims.data());
 
     this->setDims(static_cast<uint32_t>(dims[0]),

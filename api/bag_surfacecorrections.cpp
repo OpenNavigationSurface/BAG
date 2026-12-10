@@ -664,8 +664,8 @@ void SurfaceCorrections::writeProxy(
     ::H5::DataSpace h5fileDataSpace = m_pH5dataSet->getSpace();
 
     // Expand the file data space if needed.
-    std::array<hsize_t, kRank> fileDims{};
-    std::array<hsize_t, kRank> maxFileDims{};
+    std::array<hsize_t, H5S_MAX_RANK> fileDims{};
+    std::array<hsize_t, H5S_MAX_RANK> maxFileDims{};
     h5fileDataSpace.getSimpleExtentDims(fileDims.data(), maxFileDims.data());
 
     if ((fileDims[0] < (rowEnd + 1)) ||
@@ -697,7 +697,7 @@ void SurfaceCorrections::writeProxy(
     // Update descriptor.
     const auto h5Space = m_pH5dataSet->getSpace();
 
-    std::array<hsize_t, kRank> dims{};
+    std::array<hsize_t, H5S_MAX_RANK> dims{};
     h5Space.getSimpleExtentDims(dims.data());
 
     pDescriptor->setDims(static_cast<uint32_t>(dims[0]),

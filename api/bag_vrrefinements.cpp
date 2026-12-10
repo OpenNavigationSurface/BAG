@@ -154,8 +154,8 @@ std::unique_ptr<VRRefinements> VRRefinements::open(
 
     // We need to know the dimensions of the array on file so that we can update the
     // descriptor for the layer.
-    hsize_t dims[2];
-    int ndims = h5dataSet->getSpace().getSimpleExtentDims(dims, nullptr);
+    std::array<hsize_t, H5S_MAX_RANK> dims{};
+    int ndims = h5dataSet->getSpace().getSimpleExtentDims(dims.data(), nullptr);
     if (ndims != 2) {
         // Should be 1D according to BAG spec, but some implementations use a 2D array,
         // so for compatibility's sake, use 2D.
@@ -316,8 +316,8 @@ void VRRefinements::writeProxy(
     ::H5::DataSpace fileDataSpace = m_pH5dataSet->getSpace();
 
     // Expand the file data space if needed.
-    std::array<hsize_t, kRank> fileDims{};
-    std::array<hsize_t, kRank> maxFileDims{};
+    std::array<hsize_t, H5S_MAX_RANK> fileDims{};
+    std::array<hsize_t, H5S_MAX_RANK> maxFileDims{};
 
     const int numDims = fileDataSpace.getSimpleExtentDims(fileDims.data(),
                                                           maxFileDims.data());

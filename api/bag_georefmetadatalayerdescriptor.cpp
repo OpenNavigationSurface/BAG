@@ -168,7 +168,7 @@ std::shared_ptr<GeorefMetadataLayerDescriptor> GeorefMetadataLayerDescriptor::op
         profile = UNKNOWN_METADATA_PROFILE;
     }
 
-    std::array<hsize_t, 2> dims;
+    std::array<hsize_t, H5S_MAX_RANK> dims{};
     h5dataSet.getSpace().getSimpleExtentDims(dims.data(), nullptr);
 
     return std::shared_ptr<GeorefMetadataLayerDescriptor>(
