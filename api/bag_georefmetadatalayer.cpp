@@ -158,7 +158,7 @@ std::shared_ptr<GeorefMetadataLayer> GeorefMetadataLayer::open(
 
     // The keys array has the dimensions of the layer, so we can read and reset the
     // descriptor dimensions, in case they were inconsistent (or not set).
-    std::array<hsize_t, kRank> dims;
+    std::array<hsize_t, H5S_MAX_RANK> dims{};
     h5keyDataSet->getSpace().getSimpleExtentDims(dims.data(), nullptr);
     descriptor.setDims(dims[0], dims[1]);
 
@@ -616,10 +616,12 @@ void GeorefMetadataLayer::writeVR(
     auto h5fileDataSpace = m_pH5vrKeyDataSet->getSpace();
 
     // Make sure the area being read from does not exceed the file dimensions.
-    hsize_t fileLength = 0;
-    const auto numDims = h5fileDataSpace.getSimpleExtentDims(&fileLength);
+    std::array<hsize_t, H5S_MAX_RANK> fileDims{};
+    const auto numDims = h5fileDataSpace.getSimpleExtentDims(fileDims.data());
     if (numDims != 1)
         throw InvalidWriteSize{};
+
+    const hsize_t fileLength = fileDims[0];
 
     if (indexStart > indexEnd)
         throw InvalidWriteSize{};

@@ -77,8 +77,8 @@ std::shared_ptr<SimpleLayer> SimpleLayer::open(
     
     // Configure the layer dimensions in the descriptor (we implicitally expect the layer
     // to be two-dimensional)
-    hsize_t dims[2];
-    h5dataSet->getSpace().getSimpleExtentDims(dims);
+    std::array<hsize_t, H5S_MAX_RANK> dims{};
+    h5dataSet->getSpace().getSimpleExtentDims(dims.data());
     descriptor.setDims(dims[0], dims[1]);
 
     // Read the min/max attribute values.
@@ -226,7 +226,7 @@ void SimpleLayer::writeProxy(
     auto h5fileDataSpace = m_pH5dataSet->getSpace();
 
     // Make sure the area being written to does not exceed the file dimensions.
-    std::array<hsize_t, kRank> fileDims{};
+    std::array<hsize_t, H5S_MAX_RANK> fileDims{};
     h5fileDataSpace.getSimpleExtentDims(fileDims.data());
 
     if ((rowEnd >= fileDims[0]) || (columnEnd >= fileDims[1]))

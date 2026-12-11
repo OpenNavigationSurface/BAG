@@ -143,10 +143,12 @@ ValueTable::ValueTable(
     const auto& h5valueDataSet = m_layer.getValueDataSet();
 
     const auto fileDataSpace = h5valueDataSet.getSpace();
-    hsize_t numRecords = 0;
-    const auto numDims = fileDataSpace.getSimpleExtentDims(&numRecords);
+    std::array<hsize_t, H5S_MAX_RANK> dims{};
+    const auto numDims = fileDataSpace.getSimpleExtentDims(dims.data());
     if (numDims != 1)
         throw InvalidValueSize{};
+
+    const hsize_t numRecords = dims[0];
 
     m_records.resize(numRecords);
 
