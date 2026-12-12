@@ -1,5 +1,6 @@
 
 #include "bag_dataset.h"
+#include "bag_hdfhelper.h"
 #include "bag_private.h"
 #include "bag_surfacecorrections.h"
 #include "bag_surfacecorrectionsdescriptor.h"
@@ -79,7 +80,7 @@ SurfaceCorrectionsDescriptor::SurfaceCorrectionsDescriptor(
 
     {
         const auto att = h5dataSet.openAttribute(VERT_DATUM_CORR_SURFACE_TYPE);
-        att.read(att.getDataType(), &surfaceType);
+        att.read(getNativeMemType<uint8_t>(), &surfaceType);
     }
 
     m_surfaceType = static_cast<BAG_SURFACE_CORRECTION_TOPOGRAPHY>(surfaceType);
@@ -98,17 +99,17 @@ SurfaceCorrectionsDescriptor::SurfaceCorrectionsDescriptor(
     if (m_surfaceType == BAG_SURFACE_GRID_EXTENTS)
     {
         auto att = h5dataSet.openAttribute(VERT_DATUM_CORR_SWX);
-        att.read(att.getDataType(), &m_swX);
+        att.read(getNativeMemType<double>(), &m_swX);
 
         att = h5dataSet.openAttribute(VERT_DATUM_CORR_SWY);
-        att.read(att.getDataType(), &m_swY);
+        att.read(getNativeMemType<double>(), &m_swY);
 
 
         att = h5dataSet.openAttribute(VERT_DATUM_CORR_NSX);
-        att.read(att.getDataType(), &m_xSpacing);
+        att.read(getNativeMemType<double>(), &m_xSpacing);
 
         att = h5dataSet.openAttribute(VERT_DATUM_CORR_NSY);
-        att.read(att.getDataType(), &m_ySpacing);
+        att.read(getNativeMemType<double>(), &m_ySpacing);
     }
 
     // Number of corrections.

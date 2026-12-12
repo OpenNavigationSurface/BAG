@@ -4,6 +4,7 @@
 #include "bag_georefmetadatalayerdescriptor.h"
 #include "bag_dataset.h"
 #include "bag_exceptions.h"
+#include "bag_hdfhelper.h"
 #include "bag_interleavedlegacylayer.h"
 #include "bag_interleavedlegacylayerdescriptor.h"
 #include "bag_metadataprofiles.h"
@@ -164,7 +165,7 @@ T readAttributeFromDataSet(
     const ::H5::Attribute attribute = h5DataSet.openAttribute(attributeName);
 
     T value{};
-    attribute.read(attribute.getDataType(), &value);
+    attribute.read(getNativeMemType<T>(), &value);
 
     return value;
 }
@@ -191,7 +192,7 @@ T readAttributeFromGroup(
     const ::H5::Attribute attribute = h5group.openAttribute(attributeName);
 
     T value{};
-    attribute.read(attribute.getDataType(), &value);
+    attribute.read(getNativeMemType<T>(), &value);
 
     return value;
 }
