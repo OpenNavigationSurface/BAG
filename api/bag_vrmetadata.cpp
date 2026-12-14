@@ -59,7 +59,7 @@ T readAttribute(
     const auto attribute = h5DataSet.openAttribute(name);
 
     T value{};
-    attribute.read(attribute.getDataType(), &value);
+    attribute.read(getNativeMemType<T>(), &value);
 
     return value;
 }

@@ -44,6 +44,17 @@ BAG_API const ::H5::AtomType& getH5fileType(DataType type);
 
 BAG_API const ::H5::AtomType& getH5memoryType(DataType type);
 
+// Native in-memory HDF5 type matching a fixed-size C++ scalar. Reading a scalar
+// attribute with this (rather than the attribute's own file datatype) makes
+// HDF5 convert to the destination type and write exactly sizeof(T) bytes.
+template <typename T>
+const ::H5::PredType& getNativeMemType();
+
+template <> const ::H5::PredType& getNativeMemType<float>();
+template <> const ::H5::PredType& getNativeMemType<double>();
+template <> const ::H5::PredType& getNativeMemType<uint8_t>();
+template <> const ::H5::PredType& getNativeMemType<uint32_t>();
+
 BAG_API ::H5::Attribute createAttribute(const ::H5::DataSet& h5dataSet,
     const ::H5::PredType& attributeType, const char* path);
 

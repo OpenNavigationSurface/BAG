@@ -289,6 +289,30 @@ const ::H5::AtomType& getH5memoryType(
     }
 }
 
+template <>
+const ::H5::PredType& getNativeMemType<float>()
+{
+    return ::H5::PredType::NATIVE_FLOAT;
+}
+
+template <>
+const ::H5::PredType& getNativeMemType<double>()
+{
+    return ::H5::PredType::NATIVE_DOUBLE;
+}
+
+template <>
+const ::H5::PredType& getNativeMemType<uint8_t>()
+{
+    return ::H5::PredType::NATIVE_UINT8;
+}
+
+template <>
+const ::H5::PredType& getNativeMemType<uint32_t>()
+{
+    return ::H5::PredType::NATIVE_UINT32;
+}
+
 //! Create an attribute on an HDF5 DataSet.
 /*!
 \param h5dataSet

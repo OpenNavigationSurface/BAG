@@ -1,4 +1,5 @@
 
+#include "bag_hdfhelper.h"
 #include "bag_private.h"
 #include "bag_trackinglist.h"
 
@@ -329,7 +330,7 @@ TrackingList::openH5dataSet()
     const auto attribute = h5dataSet.openAttribute(TRACKING_LIST_LENGTH_NAME);
 
     uint32_t length = 0;
-    attribute.read(attribute.getDataType(), &length);
+    attribute.read(getNativeMemType<uint32_t>(), &length);
 
     if (length == 0)
         return std::unique_ptr<::H5::DataSet, DeleteH5dataSet>(
